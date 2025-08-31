@@ -26,14 +26,14 @@ public class SpotifyPlaylistSimulator {
             System.out.println("6. Exit");
             System.out.print("Enter choice: ");
             choice = scanner.nextInt();
-            scanner.nextLine(); // consume newline
+            scanner.nextLine();
 
             switch (choice) {
                 case 1:
                     System.out.print("Enter song name: ");
                     String song = scanner.nextLine();
-                    saveState(undoStack); // save current state before change
-                    redoStack.clear(); // clear redo history
+                    saveState(undoStack);
+                    redoStack.clear(); 
                     playlist.add(song);
                     System.out.println("Added: " + song);
                     break;
@@ -93,9 +93,9 @@ public class SpotifyPlaylistSimulator {
         scanner.close();
     }
 
-    // Save current playlist state into a stack
     private static void saveState(Stack<ArrayList<String>> stack) {
-        stack.push(new ArrayList<>(playlist)); // store a copy of playlist
+        stack.push(new ArrayList<>(playlist));
     }
 }
+
 
